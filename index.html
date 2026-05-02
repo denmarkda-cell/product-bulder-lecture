@@ -1,14 +1,32 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hello World</title>
+  <title>로또 자동 생성기</title>
   <link href='/style.css' rel='stylesheet'>
 </head>
 <body>
-  <h1>Hello, world!</h1>
-  <button onclick="console.log('hello');">Press me</button>
+  <div class="container">
+    <div class="header">
+      <h1>🎰 로또 자동 생성기</h1>
+      <button id="themeBtn" onclick="toggleTheme()">☀️ 라이트 모드</button>
+    </div>
+
+    <div class="controls">
+      <label for="count">생성 개수</label>
+      <select id="count">
+        <option value="1">1게임</option>
+        <option value="3">3게임</option>
+        <option value="5" selected>5게임</option>
+        <option value="10">10게임</option>
+      </select>
+      <button id="generateBtn" onclick="generateLotto()">자동 생성</button>
+    </div>
+
+    <div id="results"></div>
+  </div>
+
   <script defer type="text/javascript" src="/main.js"></script>
 </body>
 </html>

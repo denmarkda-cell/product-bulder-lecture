@@ -1,1 +1,151 @@
-/* Add styles here */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root[data-theme="dark"] {
+  --bg: #1a1a2e;
+  --card: #16213e;
+  --text: #eeeeee;
+  --subtext: #aaaaaa;
+  --select-bg: #0f3460;
+  --select-color: #eeeeee;
+  --label-color: #888888;
+  --shadow: rgba(0, 0, 0, 0.4);
+  --theme-btn-bg: #0f3460;
+  --theme-btn-color: #eeeeee;
+}
+
+:root[data-theme="light"] {
+  --bg: #f0f4ff;
+  --card: #ffffff;
+  --text: #1a1a2e;
+  --subtext: #555555;
+  --select-bg: #e0e8ff;
+  --select-color: #1a1a2e;
+  --label-color: #666666;
+  --shadow: rgba(0, 0, 0, 0.12);
+  --theme-btn-bg: #e0e8ff;
+  --theme-btn-color: #1a1a2e;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s, color 0.3s;
+}
+
+.container {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 40px;
+  width: 480px;
+  box-shadow: 0 8px 32px var(--shadow);
+  transition: background 0.3s, box-shadow 0.3s;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+h1 {
+  font-size: 1.6rem;
+}
+
+#themeBtn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 20px;
+  background: var(--theme-btn-bg);
+  color: var(--theme-btn-color);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s;
+  margin-left: 0;
+}
+
+#themeBtn:hover {
+  opacity: 0.8;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.controls label {
+  font-size: 0.95rem;
+  color: var(--subtext);
+}
+
+select {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: none;
+  background: var(--select-bg);
+  color: var(--select-color);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s;
+}
+
+#generateBtn {
+  margin-left: auto;
+  padding: 10px 24px;
+  border: none;
+  border-radius: 8px;
+  background: #e94560;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+#generateBtn:hover {
+  background: #c73652;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.game-label {
+  font-size: 0.85rem;
+  color: var(--label-color);
+  width: 46px;
+  flex-shrink: 0;
+}
+
+.ball {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 1rem;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.ball.yellow { background: #f5a623; }
+.ball.blue   { background: #4a90e2; }
+.ball.red    { background: #e94560; }
+.ball.gray   { background: #7a7a7a; }
+.ball.green  { background: #27ae60; }
